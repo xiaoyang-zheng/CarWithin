@@ -26,5 +26,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.rootViewController = navigation
         window.makeKeyAndVisible()
         self.window = window
+        RideLocationManager.shared.bootstrap()
+        #if DEBUG
+        RideDebugHarness.run(navigation: navigation)
+        #endif
     }
 }

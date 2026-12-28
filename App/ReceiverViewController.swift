@@ -2738,6 +2738,13 @@ extension ReceiverViewController {
                     .control(CWL("锁屏与后台继续运行"), icon: ("lock.fill", .systemPurple), keepAliveSwitch),
                     .control(CWL("画中画开启时机"), icon: ("pip.fill", .systemIndigo), pictureInPictureTiming)
                 ]),
+                SettingsSection("骑行助手", footer: "定位、轨迹、停车点与加油记录均只保存在本机，不经过春风云或车机通道。连接自检的端口探测只反映 TCP 可达，PXC 握手与投屏必须在实车验证。", [
+                    .page(CWL("骑行记录"), icon: ("location.north.line.fill", .systemBlue)) { RideKitEntry.tracks() },
+                    .page(CWL("实时速度卡片"), icon: ("speedometer", .systemOrange)) { RideKitEntry.speed() },
+                    .page(CWL("停车找车"), icon: ("mappin.and.ellipse", .systemPurple)) { RideKitEntry.parking() },
+                    .page(CWL("加油与油耗"), icon: ("fuelpump", .systemGreen)) { RideKitEntry.fuel() },
+                    .page(CWL("450CL-C 连接自检向导"), icon: ("stethoscope", .systemTeal)) { RideKitEntry.wizard() }
+                ]),
                 SettingsSection(CWL("支持"), [
                     .page(CWL("诊断与实验"), icon: ("stethoscope", .systemTeal)) { [unowned self] in self.diagnosticsPage() },
                     .page(CWL("关于"), icon: ("info.circle.fill", .systemGray)) { [unowned self] in self.aboutPage() }
